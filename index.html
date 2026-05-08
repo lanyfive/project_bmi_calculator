@@ -4,57 +4,60 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calculadora IMC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
-    <div>
+<body class="bg-light">
+    <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
 
-        <div>
-          <div>
-            <h1>Calculadora de IMC</h1>
-            <p>Índice de Massa Corporal (IMC)</p>
+        <div class="card shadow">
+          <div class="card-body">
+            <h1 class="text-center mb-4">Calculadora de IMC</h1>
+            <p class="text-center text-muted">Índice de Massa Corporal (IMC)</p>
 
             <form>
-              <div>
-                <label for="txtWeight" >Peso (kg)</label>
-                <input type="number" id="txtWeight">
+              <div class="mb-3">
+                <label for="txtWeight" class="form-label">Peso (kg)</label>
+                <input type="number" step="0.1" class="form-control" id="txtWeight" placeholder="70">
               </div>
 
-              <div>
-                <label for="txtHeight">Altura (m)</label>
-                <input type="number" id="txtHeight">
+              <div class="mb-3">
+                <label for="txtHeight" class="form-label">Altura (m)</label>
+                <input type="number" step="0.01" class="form-control" id="txtHeight" placeholder="1.70">
               </div>
 
-              <button type="button" id="btnCalculate">
+              <button type="button" id="btnCalculate" class="btn btn-primary w-100">
                 Calcular
               </button>
             </form>
 
-            <div id="divResult"></div>
+            <div id="divResult" class="mt-4"></div>
 
           </div>
         </div>
 
-        <div>
-          <div>
-            <h6>Tabela de Categoria da OMS</h6>
+        <div class="card shadow-sm mt-4">
+          <div class="card-header bg-secondary text-white">
+            <h6 class="mb-0">Tabela de Categoria da OMS</h6>
           </div>
-          <div>
-            <table>
-              <thead >
+          <div class="card-body p-0">
+            <table class="table table-striped table-sm mb-0">
+              <thead class="table table-active">
                 <tr>
                   <th>IMC</th>
                   <th>Categoria</th>
                 </tr>
               </thead>
               <tbody>
-                <tr><td>&lt; 16,0</td><td>Magreza grave</td></tr>
-                <tr ><td>16,0 – 16,99</td><td>Magreza moderada</td></tr>
-                <tr><td>17,0 – 18,49</td><td>Magreza leve</td></tr>
-                <tr><td>18,5 – 24,99</td><td>Peso normal</td></tr>
-                <tr><td>25,0 – 29,99</td><td>Pré-obesidade (Sobrepeso)</td></tr>
-                <tr><td>30,0 – 34,99</td><td>Obesidade grau I</td></tr>
-                <tr><td>35,0 – 39,99</td><td>Obesidade grau II</td></tr>
-                <tr><td>≥ 40,0</td><td>Obesidade grau III (Mórbida)</td></tr>
+                <tr class="table-danger"><td>&lt; 16,0</td><td>Magreza grave</td></tr>
+                <tr class="table-warning"><td>16,0 – 16,99</td><td>Magreza moderada</td></tr>
+                <tr class="table-success"><td>17,0 – 18,49</td><td>Magreza leve</td></tr>
+                <tr class="table-success"><td>18,5 – 24,99</td><td>Peso normal</td></tr>
+                <tr class="table-warning"><td>25,0 – 29,99</td><td>Pré-obesidade (Sobrepeso)</td></tr>
+                <tr class="table-danger"><td>30,0 – 34,99</td><td>Obesidade grau I</td></tr>
+                <tr class="table-danger"><td>35,0 – 39,99</td><td>Obesidade grau II</td></tr>
+                <tr class="table-danger"><td>≥ 40,0</td><td>Obesidade grau III (Mórbida)</td></tr>
               </tbody>
             </table>
           </div>
@@ -62,6 +65,7 @@
       </div>
     </div>
   </div>
+  <div id="divFooter" class="card-footer text-muted text-center"></div>
 
 </body>
 </html>
