@@ -20,10 +20,33 @@ document.addEventListener("DOMContentLoaded", function () {
                         | ATEC - TPSI0226 - UC0617</small>`;
 
     calculate.addEventListener("click", function () {
-        console.log("Click no botão de cálculo...");
-        result.innerHTML = `
-            <p>Clicou no botão de cálculo. Calculando...</p>
-        `;
+        const dbWeight = parseFloat(weight.value);
+        const dbHeight = parseFloat(height.value);
+
+        const bmi = calculateBMI(dbWeight, dbHeight);
+
+        if (bmi === "Entrada inválida")
+            showError("Por favor, introduza valores válidos.");
+        else {
+            const category = getBMICategory(bmi);
+            showResult(bmi, category);
+        }
     });
 
+    function showResult(bmi, category) {
+        result.innerHTML = `
+            <div class="alert alert-success">
+                <strong>IMC:</strong> ${bmi.toFixed(2)} <br>
+                <strong>Categoria:</strong> ${category}
+            </div>
+        `;
+    }
+
+    function showError(message) {
+        result.innerHTML = `
+            <div class="alert alert-danger">
+                ${message}
+            </div>
+        `;
+    }
 });
